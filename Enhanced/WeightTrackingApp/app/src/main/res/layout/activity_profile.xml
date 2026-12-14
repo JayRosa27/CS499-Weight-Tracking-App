@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Profile screen:
+    The scrollable content takes the available space.
+    Bottom navigation stays below it.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profileRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="#F8FAF9">
+
+    <!--
+        A height of 0dp with weight 1 fills the space
+        remaining above the bottom navigation.
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <!-- ScrollView contains one direct child: this content layout. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Brand logo, sized consistently with the other screens. -->
+            <ImageView
+                android:id="@+id/imageLogoHome"
+                android:layout_width="160dp"
+                android:layout_height="100dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="Weight Watch"
+                android:scaleType="fitCenter"
+                android:src="@drawable/weight" />
+
+            <!-- Page heading -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:accessibilityHeading="true"
+                android:text="Profile"
+                android:textColor="#172B29"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Your account and goals."
+                android:textColor="#586965"
+                android:textSize="16sp" />
+
+            <!--
+                Java replaces the placeholder with the user's initial.
+                The existing profile_icon drawable provides the background.
+            -->
+            <TextView
+                android:id="@+id/profileInitial"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/profile_icon"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="—"
+                android:textColor="#176B61"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                tools:text="J" />
+
+            <!--
+                ProfileActivity loads the name and email.
+                tools:text supplies preview examples only.
+            -->
+            <TextView
+                android:id="@+id/profileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:textColor="#172B29"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="Jay" />
+
+            <TextView
+                android:id="@+id/profileEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="#586965"
+                android:textSize="15sp"
+                tools:text="jay@example.com" />
+
+            <!-- Disabled until the profile editing handler is added. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profileEdit"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:enabled="false"
+                android:text="Edit profile"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                app:cornerRadius="12dp" />
+
+            <!-- Goal card uses the same mint color as the dashboard. -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="#DFF1E9"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Heading and action share a horizontal row. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:accessibilityHeading="true"
+                            android:text="My goal"
+                            android:textColor="#172B29"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <!-- Opens Home's existing goal editor. -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/profileEditGoal"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:minHeight="48dp"
+                            android:text="Edit goal"
+                            android:textAllCaps="false"
+                            android:textColor="#176B61"
+                            android:textSize="14sp"
+                            app:backgroundTint="#DFF1E9"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="#176B61"
+                            app:strokeWidth="1dp" />
+
+                    </LinearLayout>
+
+                    <!-- Equal-width columns allow long text to wrap. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingEnd="8dp"
+                            android:text="Goal preference"
+                            android:textColor="#586965"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/profileGoalPreference"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="—"
+                            android:textColor="#586965"
+                            android:textSize="15sp"
+                            tools:text="Lose weight" />
+
+                    </LinearLayout>
+
+                    <!-- Divider between goal preference and target weight. -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="#C6DED4" />
+
+                    <!-- Java supplies the saved goal weight and its unit. -->
+                    <TextView
+                        android:id="@+id/profileGoal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Goal weight: Not set"
+                        android:textColor="#172B29"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        tools:text="Goal weight: 160.0 lb" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Account actions -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#DCE5E2"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:text="Account"
+                        android:textColor="#172B29"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <!-- Disabled until password-change logic is connected. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profileChangePassword"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="48dp"
+                        android:enabled="false"
+                        android:gravity="start|center_vertical"
+                        android:text="Change password"
+                        android:textAllCaps="false"
+                        android:textSize="16sp"
+                        app:cornerRadius="12dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Java shows confirmation before signing out. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/profileSignOut"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:minHeight="48dp"
+                android:text="Sign out"
+                android:textAllCaps="false"
+                android:textColor="#176B61"
+                android:textSize="16sp"
+                app:backgroundTint="#F8FAF9"
+                app:cornerRadius="12dp"
+                app:strokeColor="#176B61"
+                app:strokeWidth="1dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!--
+        Outside the ScrollView so the tabs remain visible.
+        AppNavigation selects Profile and connects the destinations.
+    -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/profileNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_navigation_menu"
+        app:labelVisibilityMode="labeled"
+        app:itemIconTint="@null"
+        app:itemTextColor="?attr/colorPrimary" />
+
+</LinearLayout>

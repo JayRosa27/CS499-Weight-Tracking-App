@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.WeightTrackingApp"
+        parent="Theme.MaterialComponents.Light.NoActionBar">
+
+        <!-- Main buttons and focused controls -->
+        <item name="colorPrimary">#176B61</item>
+        <item name="colorPrimaryVariant">#105249</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Secondary controls -->
+        <item name="colorSecondary">#176B61</item>
+        <item name="colorSecondaryVariant">#105249</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <!-- Backgrounds and text -->
+        <item name="android:windowBackground">#F8FAF9</item>
+        <item name="android:colorBackground">#F8FAF9</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#172B29</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">#F8FAF9</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#F8FAF9</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+    </style>
+
+</resources>

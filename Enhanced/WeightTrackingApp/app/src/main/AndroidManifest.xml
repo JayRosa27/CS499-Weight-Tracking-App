@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The app can run on devices without phone/SMS hardware. -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <!-- Android must also grant this permission at runtime. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WeightTrackingApp">
+
+        <!-- Account registration -->
+        <activity
+            android:name=".controller.RegisterActivity"
+            android:exported="false" />
+
+        <!-- Settings currently opens the settings screen. -->
+        <activity
+            android:name=".controller.SettingsActivity"
+            android:exported="false" />
+
+        <!-- Main dashboard -->
+        <activity
+            android:name=".controller.HomeActivity"
+            android:exported="false" />
+
+        <!-- Add, edit, and delete weight entries -->
+        <activity
+            android:name=".controller.WeightHistoryActivity"
+            android:exported="false" />
+
+        <!-- User profile and account actions -->
+        <activity
+            android:name=".controller.ProfileActivity"
+            android:exported="false" />
+
+        <!-- Login is the first screen when the app launches. -->
+        <activity
+            android:name=".controller.LoginActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

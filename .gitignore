@@ -1,0 +1,30 @@
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+
+# Local configuration
+local.properties
+
+# Generated files
+*.apk
+*.aab
+*.class
+
+# Security
+*.jks
+*.keystore
+.env
+secrets.properties
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Operating system
+.DS_Store
+Thumbs.db
